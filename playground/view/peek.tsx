@@ -30,20 +30,15 @@ function Chip({ element, compact }: ChipProps): ReactElement {
 //#region Peek card
 interface PeekCardProps {
 	element: Element;
-	holder: number | null;
+	owner: string;
 	rules: Rules;
-	human: number;
-	rival: string;
 }
 
-function PeekCard({ element, holder, rules, human, rival }: PeekCardProps): ReactElement {
+function PeekCard({ element, owner, rules }: PeekCardProps): ReactElement {
 	const { name, phase } = element;
 	const { rate } = rules;
 	const acts = useMemo(() => Sentence.acts(element, rate), [element, rate]);
 	const stoppers = useMemo(() => Sentence.stoppers(element, rate), [element, rate]);
-	let owner = rival;
-	if (holder === null) owner = "Neutral";
-	else if (holder === human) owner = "Yours";
 	return (
 		<>
 			<header className="flex alt-center with-gap">
@@ -90,9 +85,10 @@ export interface PeekProps {
 	rules: Rules;
 	human: number;
 	rival: string;
+	card: Element | null;
 }
 
-export function Peek({ board, crosshair, simulation, rules, human, rival }: PeekProps): ReactElement {
+export function Peek({ board, crosshair, simulation, rules, human, rival, card }: PeekProps): ReactElement {
 	const [pressed, setPressed] = useState<boolean>(false);
 	const [bottom, setBottom] = useState<boolean>(false);
 	const [present, setPresent] = useState<boolean>(false);
@@ -126,9 +122,15 @@ export function Peek({ board, crosshair, simulation, rules, human, rival }: Peek
 		return () => controller.abort();
 	}, [board, crosshair, simulation]);
 
+	let owner = rival;
+	if (card !== null) owner = "In your hand";
+	else if (holder === null) owner = "Neutral";
+	else if (holder === human) owner = "Yours";
+	const element = card ?? shown;
+	const lower = bottom && card === null;
 	return (
-		<section id="peek" className={`layer rounded flex column with-gap with-padding large-padding${bottom ? " bottom" : String.empty}`} hidden={!pressed || !present || shown === null}>
-			{shown === null ? null : <PeekCard element={shown} holder={holder} rules={rules} human={human} rival={rival} />}
+		<section id="peek" className={`layer rounded flex column with-gap with-padding large-padding${lower ? " bottom" : String.empty}`} hidden={card === null && (!pressed || !present || shown === null)}>
+			{element === null ? null : <PeekCard element={element} owner={owner} rules={rules} />}
 		</section>
 	);
 }

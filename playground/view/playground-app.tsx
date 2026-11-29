@@ -7,6 +7,7 @@ import { Simulation } from "../services/simulation.js";
 import { Ticket, type Allowance } from "../../arena/models/protocol.js";
 import { Lesson, type Progress } from "../services/course.js";
 import { type AgentModel } from "../models/agent-catalog.js";
+import { type Element } from "../models/elements.js";
 import { Mode } from "../../settings/models/settings.js";
 import { Crosshair } from "./crosshair.js";
 import { type Notice } from "./notice.js";
@@ -173,6 +174,7 @@ export interface PlaygroundAppProps {
 export function PlaygroundApp({ catalog, ticket, mode, online, allowance, arena, practice, playing, switchable, lesson, model, trained, onSwitch, onAgain, onTeach, onProgress, onNext, onRetry, onLeave, onGraduate, onLaunch, onFinish, onFailure }: PlaygroundAppProps): ReactElement {
 	const [simulation, setSimulation] = useState<Simulation | null>(null);
 	const [crosshair, setCrosshair] = useState<Crosshair | null>(null);
+	const [card, setCard] = useState<Element | null>(null);
 	const refBoard: RefObject<HTMLCanvasElement | null> = useRef(null);
 	const refCrosshair: RefObject<HTMLDivElement | null> = useRef(null);
 	// Not simplified: StrictMode runs the effect twice while the simulation state is still null; only this ref stops a second Simulation.
@@ -221,10 +223,10 @@ export function PlaygroundApp({ catalog, ticket, mode, online, allowance, arena,
 					<span className="cell"></span>
 				</div>
 				<BoardNotice mode={mode} online={online} allowance={allowance} arena={arena} practice={practice} hidden={playing || training} switchable={switchable} onSwitch={onSwitch} onAgain={onAgain} onTeach={onTeach} />
-				{simulation === null || crosshair === null || rules === null ? null : <Peek board={refBoard} crosshair={crosshair} simulation={simulation} rules={rules} human={human} rival={rival} />}
+				{simulation === null || crosshair === null || rules === null ? null : <Peek board={refBoard} crosshair={crosshair} simulation={simulation} rules={rules} human={human} rival={rival} card={card} />}
 				{simulation === null || lesson === null ? null : <Coach simulation={simulation} lesson={lesson} model={model} trained={trained} onProgress={onProgress} onNext={onNext} onRetry={onRetry} onLeave={onLeave} onGraduate={onGraduate} />}
 				<div id="toolkit" className="flex">
-					{simulation === null || crosshair === null ? null : <Tray simulation={simulation} crosshair={crosshair} ready={training || notice.playable || playing} />}
+					{simulation === null || crosshair === null ? null : <Tray simulation={simulation} crosshair={crosshair} ready={training || notice.playable || playing} onPeek={setCard} />}
 				</div>
 			</div>
 		</main>
