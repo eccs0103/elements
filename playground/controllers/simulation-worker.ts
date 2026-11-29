@@ -2,7 +2,7 @@
 
 import "adaptive-extender/worker";
 import { Controller, Nullable, URI } from "adaptive-extender/worker";
-import { Command, InitializeCommand, StartCommand, BeginCommand, TickCommand, DropCommand, PreviewCommand, InspectCommand, ResizeCommand, StatusCommand, FinishCommand, TrainCommand, LessonCommand } from "../models/commands.js";
+import { Command, InitializeCommand, StartCommand, BeginCommand, TickCommand, DropCommand, PreviewCommand, AimCommand, ReachCommand, InspectCommand, ResizeCommand, StatusCommand, FinishCommand, TrainCommand, LessonCommand } from "../models/commands.js";
 import { PeriodicTable } from "../services/periodic-table.js";
 import { Move } from "../models/move.js";
 import { Match } from "../services/match.js";
@@ -307,15 +307,24 @@ class SimulationWorker extends Controller {
 	#stage: Stage = new Waiting();
 	#preview: boolean = false;
 	#inspected: number | null = null;
+	#aimed: number | null = null;
 
 	#refresh(): void {
 		const stage = this.#stage;
 		stage.paint(this.#painter, this.#preview ? stage.zone() : null);
 		this.#describe();
+		this.#answer();
 	}
 
 	#describe(): void {
 		self.postMessage(Command.export(this.#stage.status(this.#inspected)));
+	}
+
+	#answer(): void {
+		const aimed = this.#aimed;
+		if (aimed === null) return;
+		const zone = this.#stage.zone();
+		self.postMessage(Command.export(new ReachCommand(zone !== null && zone[aimed] === 1)));
 	}
 
 	#tick(): void {
@@ -362,6 +371,12 @@ class SimulationWorker extends Controller {
 		if (command instanceof BeginCommand) {
 			this.#stage = this.#stage.begin();
 			this.#refresh();
+			return;
+		}
+
+		if (command instanceof AimCommand) {
+			this.#aimed = command.cell;
+			this.#answer();
 			return;
 		}
 

@@ -195,7 +195,7 @@ export function DeckBuilder({ deck, onInspect }: DeckBuilderProps): ReactElement
 		const title = element === null ? "Empty slot: drop an element here" : `${element.name}: tap or drag out to remove, hold for details`;
 		items.push(
 			<li key={slot}>
-				<button type="button" ref={(buttonSlot) => slots.set(slot, buttonSlot)} className={`card slot depth rounded flex column center with-padding${empty}${marked}${pressed}`} title={title} style={element === null ? undefined : Swatch.style(element)} onClick={event => void guard(tap(slot))} onPointerDown={event => begin(event, slot, element)} onPointerMove={follow} onPointerUp={event => void guard(release(event))} onPointerCancel={event => cancel()} onContextMenu={event => menu(event, element)}>
+				<button type="button" ref={(buttonSlot) => slots.set(slot, buttonSlot)} className={`card slot depth rounded flex column center with-padding${empty}${marked}${pressed}`} title={title} style={element === null ? undefined : Swatch.style(element)} onClick={event => void guard(tap(slot))} onPointerDown={event => begin(event, slot, element)} onPointerMove={follow} onPointerUp={event => void guard(release(event))} onPointerCancel={event => cancel()} onLostPointerCapture={event => cancel()} onContextMenu={event => menu(event, element)}>
 					<span className="tile rounded"></span>
 					<span className="name font-smaller-2">{element === null ? "Empty" : element.name}</span>
 				</button>
@@ -234,7 +234,7 @@ export function DeckBuilder({ deck, onInspect }: DeckBuilderProps): ReactElement
 								const title = chosen ? `${name}: tap to remove, hold for details` : `${name}: tap to add, hold for details`;
 								return (
 									<li key={name}>
-										<button type="button" className={`card depth rounded flex column center with-padding${chosen ? " chosen" : String.empty}${gesture(null, element)}`} title={title} style={Swatch.style(element)} onClick={event => void guard(pick(element))} onPointerDown={event => begin(event, null, element)} onPointerMove={follow} onPointerUp={event => void guard(release(event))} onPointerCancel={event => cancel()} onContextMenu={event => menu(event, element)}>
+										<button type="button" className={`card depth rounded flex column center with-padding${chosen ? " chosen" : String.empty}${gesture(null, element)}`} title={title} style={Swatch.style(element)} onClick={event => void guard(pick(element))} onPointerDown={event => begin(event, null, element)} onPointerMove={follow} onPointerUp={event => void guard(release(event))} onPointerCancel={event => cancel()} onLostPointerCapture={event => cancel()} onContextMenu={event => menu(event, element)}>
 											<span className="tile rounded"></span>
 											<span className="name font-smaller-2">{name}</span>
 											<span className="marks flex center with-gap small-gap">

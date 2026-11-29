@@ -2,7 +2,7 @@
 
 import "adaptive-extender/web";
 import { Nullable, StaticEngine, URI } from "adaptive-extender/web";
-import { Command, InitializeCommand, StartCommand, BeginCommand, TickCommand, DropCommand, PreviewCommand, InspectCommand, ResizeCommand, StatusCommand, FinishCommand, TrainCommand, LessonCommand } from "../models/commands.js";
+import { Command, InitializeCommand, StartCommand, BeginCommand, TickCommand, DropCommand, PreviewCommand, AimCommand, ReachCommand, InspectCommand, ResizeCommand, StatusCommand, FinishCommand, TrainCommand, LessonCommand } from "../models/commands.js";
 import { Verdict, type Ticket } from "../../arena/models/protocol.js";
 import { Match } from "./match.js";
 import { Course, Progress, type Lesson } from "./course.js";
@@ -34,6 +34,7 @@ export class Simulation extends EventTarget {
 	#finish: FinishCommand | null = null;
 	#drops: DropCommand[] = [];
 	#launching: boolean = false;
+	#reach: boolean | null = null;
 
 	constructor(canvas: HTMLCanvasElement, catalog: URI) {
 		super();
@@ -53,6 +54,7 @@ export class Simulation extends EventTarget {
 	get finish(): FinishCommand | null { return this.#finish; }
 	get lesson(): Lesson | null { return this.#lesson; }
 	get progress(): Progress { return this.#progress; }
+	get reach(): boolean | null { return this.#reach; }
 	get rules(): Rules | null { return this.#lesson?.rules ?? Nullable.map(this.#ticket, ticket => ticket.rules); }
 
 	show(ticket: Ticket): void {
@@ -111,6 +113,11 @@ export class Simulation extends EventTarget {
 		this.#worker.postMessage(Command.export(new PreviewCommand(active)));
 	}
 
+	aim(cell: number | null): void {
+		this.#reach = null;
+		this.#worker.postMessage(Command.export(new AimCommand(cell)));
+	}
+
 	inspect(cell: number | null): void {
 		this.#worker.postMessage(Command.export(new InspectCommand(cell)));
 	}
@@ -136,6 +143,14 @@ export class Simulation extends EventTarget {
 
 		if (command instanceof StatusCommand) {
 			this.#status = command;
+			this.dispatchEvent(new Event("update"));
+			return;
+		}
+
+		if (command instanceof ReachCommand) {
+			const { reach } = command;
+			if (reach === this.#reach) return;
+			this.#reach = reach;
 			this.dispatchEvent(new Event("update"));
 			return;
 		}

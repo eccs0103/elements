@@ -32,6 +32,11 @@ span.icon.layer-group {
 	--url: url(../assets/icons/layer-group.svg);
 }
 
+:focus-visible {
+	outline-style: solid;
+	outline-color: var(--color-highlight);
+}
+
 main {
 	grid-area: main;
 	position: relative;

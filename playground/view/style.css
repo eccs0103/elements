@@ -24,6 +24,14 @@ section#peek {
 	user-select: none;
 }
 
+section#notice,
+section#peek,
+section#coach,
+span.ghost,
+span.ghost span.name {
+	box-shadow: 0 var(--size-gap) var(--size-large-gap) calc(-1 * var(--size-small-gap)) var(--color-shadow);
+}
+
 canvas#board {
 	inline-size: 100%;
 	block-size: 100%;
@@ -413,6 +421,7 @@ div#hand {
 span.ghost {
 	position: fixed;
 	inset: 0 auto auto 0;
+	z-index: 2;
 	block-size: var(--size-standart);
 	aspect-ratio: 1;
 	background-color: var(--color);
@@ -547,6 +556,7 @@ section#coach {
 	-moz-user-select: none;
 	-webkit-user-select: none;
 	user-select: none;
+	transition: opacity var(--time-duration) ease-out;
 
 	& h2,
 	& p {
@@ -608,6 +618,11 @@ section#coach {
 	&.failed {
 		animation: settle var(--time-reveal-duration) ease-out;
 	}
+}
+
+body:has(span.ghost:not([hidden])) section#coach,
+div#stage:has(canvas#board:active) section#coach {
+	opacity: 0.15;
 }
 
 @keyframes settle {
@@ -681,6 +696,8 @@ span.ghost span.name {
 /* Not simplified: each component keeps its own reduced-motion rules (owner). */
 @media (prefers-reduced-motion: reduce) {
 	section#coach {
+		transition: none;
+
 		& ol.dots li {
 			transition: none;
 		}

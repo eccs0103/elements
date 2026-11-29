@@ -7,7 +7,7 @@ import { Progress } from "../services/course.js";
 import { Ticket, Report, Verdict, type TicketScheme, type ReportScheme, type VerdictScheme } from "../../arena/models/protocol.js";
 
 //#region Command
-export interface CommandDiscriminator extends InitializeCommandDiscriminator, StartCommandDiscriminator, BeginCommandDiscriminator, TickCommandDiscriminator, DropCommandDiscriminator, PreviewCommandDiscriminator, InspectCommandDiscriminator, ResizeCommandDiscriminator, StatusCommandDiscriminator, FinishCommandDiscriminator, TrainCommandDiscriminator, LessonCommandDiscriminator {
+export interface CommandDiscriminator extends InitializeCommandDiscriminator, StartCommandDiscriminator, BeginCommandDiscriminator, TickCommandDiscriminator, DropCommandDiscriminator, PreviewCommandDiscriminator, AimCommandDiscriminator, ReachCommandDiscriminator, InspectCommandDiscriminator, ResizeCommandDiscriminator, StatusCommandDiscriminator, FinishCommandDiscriminator, TrainCommandDiscriminator, LessonCommandDiscriminator {
 }
 
 export interface CommandScheme {
@@ -20,6 +20,8 @@ export interface CommandScheme {
 @Descendant(Deferred(_ => TickCommand))
 @Descendant(Deferred(_ => DropCommand))
 @Descendant(Deferred(_ => PreviewCommand))
+@Descendant(Deferred(_ => AimCommand))
+@Descendant(Deferred(_ => ReachCommand))
 @Descendant(Deferred(_ => InspectCommand))
 @Descendant(Deferred(_ => ResizeCommand))
 @Descendant(Deferred(_ => StatusCommand))
@@ -177,6 +179,60 @@ export class PreviewCommand extends Command {
 
 		super();
 		this.active = active;
+	}
+}
+//#endregion
+//#region Aim command
+export interface AimCommandDiscriminator {
+	"AimCommand": AimCommand;
+}
+
+export interface AimCommandScheme extends CommandScheme {
+	$type: keyof AimCommandDiscriminator;
+	cell: number | null;
+}
+
+export class AimCommand extends Command {
+	@Field(Nullable.Of(Number))
+	cell: number | null;
+
+	constructor();
+	constructor(cell: number | null);
+	constructor(cell?: number | null) {
+		if (cell === undefined) {
+			super();
+			return;
+		}
+
+		super();
+		this.cell = cell;
+	}
+}
+//#endregion
+//#region Reach command
+export interface ReachCommandDiscriminator {
+	"ReachCommand": ReachCommand;
+}
+
+export interface ReachCommandScheme extends CommandScheme {
+	$type: keyof ReachCommandDiscriminator;
+	reach: boolean;
+}
+
+export class ReachCommand extends Command {
+	@Field(Boolean)
+	reach: boolean;
+
+	constructor();
+	constructor(reach: boolean);
+	constructor(reach?: boolean) {
+		if (reach === undefined) {
+			super();
+			return;
+		}
+
+		super();
+		this.reach = reach;
 	}
 }
 //#endregion

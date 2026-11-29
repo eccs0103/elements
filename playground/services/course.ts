@@ -197,7 +197,7 @@ export class WaterLesson extends Lesson {
 	static #share: number = 0.8;
 
 	get title(): string { return "Put the fire out"; }
-	get text(): string { return "The rival set your Grass on fire. Drop Water: it puts Fire out and flows over the burnt Dirt."; }
+	get text(): string { return "The rival set your Grass on fire. Drop Water at the edge of the fire: it puts Fire out and flows over the burnt Dirt."; }
 	get moral(): string { return "Water stops Fire and takes the Dirt it leaves."; }
 	get cards(): readonly ElementType[] { return [Water]; }
 	get arsenal(): readonly ElementType[] { return [Fire]; }
@@ -217,7 +217,7 @@ export class WaterLesson extends Lesson {
 //#region Look lesson
 export class LookLesson extends Lesson {
 	get title(): string { return "Read any cell"; }
-	get text(): string { return "Press and hold any cell to read what it is and what it does. Try one on the rival's side."; }
+	get text(): string { return "Press and hold any cell to read what it is and what it does. Try one on the rival's side. Cards in your hand work the same way."; }
 	get moral(): string { return "Press and hold works in every match."; }
 	get cards(): readonly ElementType[] { return [Grass]; }
 	get warmup(): number { return 3; }
