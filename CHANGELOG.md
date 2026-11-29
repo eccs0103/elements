@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.1 (30.11.2026)
+- Added press and hold on a card in your hand: it shows what the element is and what it does, like holding a cell on the board.
+- The card you drag turns gray over cells where it cannot be dropped.
+- Training texts now say to drop Water at the edge of the fire, and that cards in your hand can be held to read them.
+- The Training panel fades while you drag a card or press the board, so it no longer hides the cells under it.
+- A drag on the board or on the [Deck](./deck/) page is now cancelled when the browser takes the pointer away.
+- Keyboard focus is now outlined on every page.
+- Added shadows to the dragged card and to the panels over the board.
+
 ## 3.1.0 (28.11.2026)
 - Added Training: five guided lessons on the real board (plant Grass, burn the rival with Fire, put the fire out with Water, read any cell, win a 30-second match against a scripted rival). Skip asks before it leaves, and the help button opens Training again.
 - The card you drag now shows its element name.
