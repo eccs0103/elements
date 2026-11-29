@@ -10,7 +10,7 @@ import { type DeckService } from "../../playground/services/deck-service.js";
 import { PeriodicTable } from "../../playground/services/periodic-table.js";
 import { Swatch } from "../../playground/view/swatch.js";
 import { Press } from "../../playground/view/press.js";
-import { Slots } from "./press.js";
+import { Slots } from "./slots.js";
 
 const { body } = document;
 const random = Random.global;

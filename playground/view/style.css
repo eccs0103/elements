@@ -236,7 +236,7 @@ fieldset#mode span.tickets[aria-busy="true"] {
 section#peek {
 	position: absolute;
 	inset: var(--size-gap) 0 auto;
-	z-index: 1;
+	z-index: 2;
 	inline-size: min(calc(100% - 2 * var(--size-gap)), calc(12 * var(--size-standart)));
 	max-block-size: calc(50% - 2 * var(--size-gap));
 	margin-inline: auto;

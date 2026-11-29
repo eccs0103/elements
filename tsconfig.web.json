@@ -25,7 +25,7 @@
 		"deck/view/deck-app.tsx",
 		"deck/view/deck-builder.tsx",
 		"deck/view/element-dialog.tsx",
-		"deck/view/press.ts",
+		"deck/view/slots.ts",
 		"user/controllers/user-controller.tsx",
 		"user/view/user-app.tsx",
 		"user/view/calendar.ts",
