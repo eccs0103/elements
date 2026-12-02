@@ -61,7 +61,7 @@ export function SettingsApp({ settings }: SettingsAppProps): ReactElement {
 					<h3>Advanced</h3>
 					<section className="option">
 						<p className="title">Reset settings</p>
-						<button id="reset" type="button" className="value rounded depth alert with-padding flex alt-center with-gap" title="Reset settings" onClick={event => ask()}>
+						<button id="reset" type="button" className="value rounded depth warn with-padding flex alt-center with-gap" title="Reset settings" onClick={event => ask()}>
 							<span className="icon in-line"></span>
 							<span>Reset</span>
 						</button>
@@ -69,14 +69,14 @@ export function SettingsApp({ settings }: SettingsAppProps): ReactElement {
 					</section>
 				</div>
 			</div>
-			<dialog id="reset" ref={refDialog} className="pop-up layer rounded" aria-labelledby="reset-title" onClose={reset}>
+			<dialog id="reset" ref={refDialog} className="pop-up layer rounded" aria-labelledby="reset-title" closedby="any" onClose={reset}>
 				<div className="container flex column with-gap with-padding large-padding">
 					<form method="dialog" className="contents">
 						<h3 id="reset-title">Reset settings?</h3>
 						<p className="description">Every setting goes back to its default.</p>
 						<footer className="flex with-gap">
 							<button type="submit" value="cancel" className="depth rounded with-padding" autoFocus>Cancel</button>
-							<button type="submit" value="reset" className="depth rounded alert with-padding">Reset</button>
+							<button type="submit" value="reset" className="depth rounded warn with-padding">Reset</button>
 						</footer>
 					</form>
 				</div>

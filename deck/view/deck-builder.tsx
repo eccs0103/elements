@@ -153,6 +153,8 @@ export function DeckBuilder({ deck, onInspect }: DeckBuilderProps): ReactElement
 		}
 		if (!press.held) return;
 		refSwallow.current = true;
+		// A dialog opened inside this release is light-dismissed by it (closedby="any"), so the details open one task later.
+		await Promise.asTimeout(0);
 		onInspect(press.element);
 	};
 

@@ -2,7 +2,7 @@
 
 import "adaptive-extender/web";
 import { StaticEngine } from "adaptive-extender/web";
-import { type CSSProperties, Fragment, type MouseEvent, type ReactElement, type RefObject, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { type CSSProperties, Fragment, type ReactElement, type RefObject, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { type Element } from "../../playground/models/elements.js";
 import { Rules } from "../../playground/models/rules.js";
 import { Board } from "../../playground/services/board.js";
@@ -222,11 +222,6 @@ export function ElementDialog({ deck, element, onClose, onChange }: ElementDialo
 		onClose();
 	};
 
-	const dismiss = (event: MouseEvent<HTMLDialogElement>): void => {
-		if (event.target !== event.currentTarget) return;
-		event.currentTarget.close();
-	};
-
 	const toggle = async (): Promise<void> => {
 		if (current === null) return;
 		try {
@@ -251,7 +246,7 @@ export function ElementDialog({ deck, element, onClose, onChange }: ElementDialo
 		steps.push(<span key={step} className={`dot${step === current?.heat ? " on" : String.empty}`} style={style}></span>);
 	}
 	return (
-		<dialog id="details" ref={refDialog} className="layer rounded" aria-labelledby="details-name" onClick={dismiss} onClose={close}>
+		<dialog id="details" ref={refDialog} className="layer rounded" aria-labelledby="details-name" closedby="any" onClose={close}>
 			<div className="flex column with-gap large-gap with-padding large-padding">
 				<header className="flex alt-center with-gap">
 					<button type="button" className="back icon-button rounded flex center" title="Back" hidden={history.length < 2} onClick={event => back()}>

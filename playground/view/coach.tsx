@@ -73,7 +73,7 @@ function Leave({ model, dialog, onLeave }: LeaveProps): ReactElement {
 	};
 
 	return (
-		<dialog id="leave" ref={dialog} className="pop-up layer rounded" aria-label="Leave training" onClose={event => close()}>
+		<dialog id="leave" ref={dialog} className="pop-up layer rounded" aria-label="Leave training" closedby="any" onClose={event => close()}>
 			<form method="dialog" className="container flex column with-gap with-padding large-padding">
 				<h3>Leave training?</h3>
 				<p hidden={model === null}><strong>{model?.name}</strong>: {model?.description}</p>
