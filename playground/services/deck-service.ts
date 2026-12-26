@@ -15,14 +15,7 @@ export class DeckService {
 	constructor() {
 		if (DeckService.#lock) throw new TypeError("Illegal constructor");
 
-		const key = DeckService.#key;
-		try {
-			this.#cell = localStorage.openBufferedCell(key, Deck, new Deck());
-		} catch (reason) {
-			if (!(reason instanceof SyntaxError) && !(reason instanceof TypeError)) throw reason;
-			localStorage.removeItem(key);
-			this.#cell = localStorage.openBufferedCell(key, Deck, new Deck());
-		}
+		this.#cell = localStorage.openBufferedCell(DeckService.#key, Deck, new Deck(), { recover: true });
 		this.#cell.content.reconcile();
 	}
 

@@ -15,14 +15,7 @@ export class SettingsService {
 	constructor() {
 		if (SettingsService.#lock) throw new TypeError("Illegal constructor");
 
-		const key = SettingsService.#key;
-		try {
-			this.#cell = localStorage.openBufferedCell(key, Settings, new Settings());
-		} catch (reason) {
-			if (!(reason instanceof SyntaxError) && !(reason instanceof TypeError)) throw reason;
-			localStorage.removeItem(key);
-			this.#cell = localStorage.openBufferedCell(key, Settings, new Settings());
-		}
+		this.#cell = localStorage.openBufferedCell(SettingsService.#key, Settings, new Settings(), { recover: true });
 	}
 
 	static get instance(): SettingsService {
