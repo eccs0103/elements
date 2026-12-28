@@ -163,11 +163,6 @@ fieldset#mode {
 		background-color: transparent;
 	}
 
-	& input:focus-visible + label {
-		outline: var(--size-separator) solid var(--color-highlight);
-		outline-offset: var(--size-separator);
-	}
-
 	& label:first-of-type {
 		grid-area: 1 / 1;
 	}

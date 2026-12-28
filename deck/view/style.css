@@ -139,10 +139,6 @@ button.card {
 	}
 }
 
-button:focus-visible {
-	outline: var(--size-separator) solid var(--color-highlight);
-}
-
 /* Not simplified: the playground's span.ghost has other sizes and states; the pages load different stylesheets. */
 span.ghost {
 	position: fixed;
